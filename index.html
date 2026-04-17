@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Analysis Web | Yakub Mizi Onim</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      line-height: 1.6;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 0 1rem;
+      transition: background 0.3s, color 0.2s;
+    }
+
+    :root {
+      --bg-primary: #f9fafc;
+      --bg-secondary: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #334155;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --soft-blue: #eef2ff;
+      --accent: #4f46e5;
+      --accent-hover: #6366f1;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --header-bg: rgba(255,255,255,0.85);
+      --gradient-1: linear-gradient(135deg, #4f46e5, #a855f7);
+    }
+
+    body.dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --soft-blue: #1e293b;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --header-bg: rgba(15,23,42,0.9);
+      --gradient-1: linear-gradient(135deg, #818cf8, #c084fc);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 0 3rem;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background: var(--header-bg);
+      border-radius: 2rem;
+      padding: 0.75rem 2rem;
+      margin: 1rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .menu {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .menu a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 3rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    .hero {
+      background: var(--bg-secondary);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .hero .highlight {
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .card i {
+      margin-right: 8px;
+      color: var(--accent);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .skill {
+      background: var(--soft-blue);
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft-blue);
+      color: var(--accent);
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.5rem 0.25rem 0 0;
+    }
+
+    /* Contact Icons */
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-secondary);
+      padding: 0.8rem 1.5rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .contact-icon i {
+      font-size: 1.8rem;
+    }
+
+    .contact-icon:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-icon.fb:hover {
+      background: #1877f2;
+      color: white;
+      border-color: #1877f2;
+    }
+
+    .contact-icon.wp:hover {
+      background: #25D366;
+      color: white;
+      border-color: #25D366;
+    }
+
+    .contact-icon.email:hover {
+      background: #ea4335;
+      color: white;
+      border-color: #ea4335;
+    }
+
+    /* Creator Section - NEW */
+    .creator-section {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      padding: 1.5rem;
+      background: var(--gradient-1);
+      border-radius: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .creator-section h3 {
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .creator-section p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .creator-section i {
+      margin-right: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .made-by {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .contact-icon {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      .creator-section h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <h1><i class="fas fa-chart-line"></i> My Analysis Web</h1>
+      <p>Yakub Mizi Onim | Knowledge & Growth</p>
+    </div>
+    <div class="menu">
+      <a href="#home"><i class="fas fa-home"></i> হোম</a>
+      <a href="#education"><i class="fas fa-graduation-cap"></i> শিক্ষা</a>
+      <a href="#training"><i class="fas fa-certificate"></i> প্রশিক্ষণ</a>
+      <a href="#skills"><i class="fas fa-code"></i> দক্ষতা</a>
+      <a href="#contact"><i class="fas fa-address-card"></i> যোগাযোগ</a>
+      <button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> ডার্ক মোড</button>
+    </div>
+  </header>
+
+  <div id="home">
+    <div class="hero" data-aos="fade-up">
+      <h2>আমি <span class="highlight">Yakub Mizi Onim</span> <i class="fas fa-smile-wink"></i></h2>
+      <p><i class="fas fa-book-open"></i> আলিম শিক্ষার্থী | <i class="fas fa-laptop-code"></i> ক্রিয়েটিভ এআই ইনস্টিটিউট | ওয়েব ডিজাইনার ও ডেভেলপার</p>
+      <p style="margin-top: 12px;">✨ clean design • responsive • soft color • smart analysis ✨</p>
+    </div>
+  </div>
+
+  <!-- শিক্ষাগত যোগ্যতা -->
+  <div id="education">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-graduation-cap"></i> শিক্ষাগত যোগ্যতা</h2>
+    <div class="grid-2">
+      <div class="card" data-aos="zoom-in" data-aos-delay="100">
+        <h3><i class="fas fa-school"></i> দাখিল (মাদ্রাসা)</h3>
+        <p><strong>জিপিএ:</strong> <span style="color: var(--accent); font-weight: bold;">5.00</span> (A+)</p>
+        <p>বিজ্ঞান বিভাগ | অসাধারণ ফলাফল</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="200">
+        <h3><i class="fas fa-trophy"></i> জেডিসি (JDC)</h3>
+        <p><strong>জিপিএ:</strong> <span style="color: var(--accent); font-weight: bold;">4.00</span></p>
+        <p>মেধার সাথে উত্তীর্ণ</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="300">
+        <h3><i class="fas fa-user-graduate"></i> আলিম (চলমান)</h3>
+        <p>বর্তমানে অধ্যয়নরত | উচ্চ মাধ্যমিক সমমান</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- প্রশিক্ষণ -->
+  <div id="training">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-certificate"></i> প্রশিক্ষণ</h2>
+    <div class="grid-2">
+      <div class="card" data-aos="flip-left" data-aos-delay="100">
+        <h3><i class="fas fa-robot"></i> Creative AI Institute</h3>
+        <p>পেশাদার প্রশিক্ষণ:</p>
+        <div class="skill-list">
+          <span class="skill"><i class="fas fa-palette"></i> গ্রাফিক ডিজাইন</span>
+          <span class="skill"><i class="fas fa-code"></i> ওয়েব ডিজাইন</span>
+          <span class="skill"><i class="fas fa-laptop-code"></i> ওয়েব ডেভেলপমেন্ট</span>
+          <span class="skill"><i class="fas fa-brain"></i> Creative AI</span>
+          <span class="skill"><i class="fas fa-chart-simple"></i> ডিজিটাল মার্কেটিং</span>
+        </div>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <h3><i class="fas fa-lightbulb"></i> বিশেষ আগ্রহ</h3>
+        <p>ওয়েব অ্যানালাইসিস, UI/UX, মডার্ন ফ্রন্টএন্ড, এআই টুলস।</p>
+        <div class="badge"><i class="fas fa-chart-line"></i> My Analysis Web</div>
+        <div class="badge"><i class="fas fa-adjust"></i> ডার্ক-লাইট থিম</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- দক্ষতা -->
+  <div id="skills">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-cogs"></i> আমার দক্ষতা</h2>
+    <div class="grid-2">
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <h3><i class="fas fa-pen-ruler"></i> ডিজাইন & ডেভেলপ</h3>
+        <ul style="margin-left: 1.2rem;">
+          <li><i class="fab fa-html5"></i> HTML5, CSS3, JavaScript</li>
+          <li><i class="fas fa-mobile-alt"></i> Responsive Design</li>
+          <li><i class="fas fa-palette"></i> UI/UX with Soft Colors</li>
+          <li><i class="fas fa-moon"></i> Dark/Light Mode</li>
+        </ul>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <h3><i class="fas fa-chart-line"></i> ডিজিটাল মার্কেটিং & এআই</h3>
+        <ul style="margin-left: 1.2rem;">
+          <li><i class="fab fa-facebook"></i> সোশ্যাল মিডিয়া ম্যানেজমেন্ট</li>
+          <li><i class="fas fa-image"></i> কন্টেন্ট ক্রিয়েশন</li>
+          <li><i class="fas fa-microchip"></i> প্রম্পট ইঞ্জিনিয়ারিং</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- যোগাযোগ -->
+  <div id="contact">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-address-card"></i> যোগাযোগ করুন</h2>
+    <div class="card" data-aos="fade-up">
+      <p><i class="fas fa-user"></i> <strong>নাম:</strong> Yakub mizi onim</p>
+      <p><i class="fas fa-graduation-cap"></i> <strong>পড়াশোনা:</strong> আলিম রানিং | দাখিল জিপিএ-৫ | জেডিসি জিপিএ-৪</p>
+      <p><i class="fas fa-university"></i> <strong>প্রশিক্ষণ:</strong> Creative AI Institute</p>
+      
+      <div class="contact-icons">
+        <a href="https://www.facebook.com/share/1CvjZtcC7b/" target="_blank" class="contact-icon fb">
+          <i class="fab fa-facebook-f"></i> Facebook
+        </a>
+        <a href="https://wa.me/8801868656094" target="_blank" class="contact-icon wp">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="mailto:yakubmizi210@gmail.com" class="contact-icon email">
+          <i class="fas fa-envelope"></i> Gmail
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 👨‍💻 ক্রিয়েটর সেকশন - এই ওয়েবসাইটটি যিনি তৈরি করেছেন -->
+  <div class="creator-section" data-aos="zoom-in">
+    <h3><i class="fas fa-code"></i> এই ওয়েবসাইটটি তৈরি করেছেন:</h3>
+    <p><i class="fas fa-user-astronaut"></i> <strong style="font-size: 1.5rem;">Yakub mizi onim</strong></p>
+    <p style="margin-top: 10px;"><i class="fas fa-heart" style="color: #ff6b6b;"></i> with passion for web development & AI <i class="fas fa-rocket"></i></p>
+  </div>
+
+  <footer>
+    <p><i class="far fa-copyright"></i> 2026 My Analysis Web | সমস্ত অধিকার সংরক্ষিত</p>
+    <p class="made-by"><i class="fas fa-laptop-code"></i> Made by Yakub mizi onim</p>
+    <p style="margin-top: 8px; font-size: 0.8rem;">🌐 রেস্পন্সিভ | ডার্ক/লাইট মোড | অ্যানিমেশন যুক্ত</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 100 });
+
+  const toggleBtn = document.getElementById('darkModeToggle');
+  const body = document.body;
+
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark');
+    toggleBtn.innerHTML = '<i class="fas fa-sun"></i> লাইট মোড';
+  } else {
+    toggleBtn.innerHTML = '<i class="fas fa-moon"></i> ডার্ক মোড';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if (body.classList.contains('dark')) {
+      localStorage.setItem('theme', 'dark');
+      toggleBtn.innerHTML = '<i class="fas fa-sun"></i> লাইট মোড';
+    } else {
+      localStorage.setItem('theme', 'light');
+      toggleBtn.innerHTML = '<i class="fas fa-moon"></i> ডার্ক মোড';
+    }
+  });
+</script>
+</body>
+</html>
